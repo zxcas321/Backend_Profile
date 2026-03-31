@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Http\Requests\SettingRequest;
-use App\Http\Resources\SettingResource;
+use App\Http\Requests\Setting\SettingRequest;
+use App\Http\Resources\Setting\SettingResource;
 use App\Models\Setting;
-use App\Services\SettingService;
+use App\Services\Setting\SettingService;
 
 class SettingController extends Controller
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Setting;
 
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;

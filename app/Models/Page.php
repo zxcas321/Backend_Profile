@@ -2,60 +2,43 @@
 
 namespace App\Models;
 
-use App\Traits\LogUser;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
-use Spatie\MediaLibrary\HasMedia;
-use Spatie\MediaLibrary\InteractsWithMedia;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Page extends Model implements HasMedia
+class Page extends Model
 {
-    use HasFactory, SoftDeletes, LogUser, InteractsWithMedia;
+    use SoftDeletes, HasFactory;
 
-    protected $table = 'pages';
-    
     protected $fillable = [
-        'owned_id',
+        'owner_id',
+        'title',
+        'slug',
+        'status',
+        'parent_id',
+        'order',
         'created_by',
         'updated_by',
-        'deleted_by',
-        'parent_id',
-        'slug',
-        'name',
-        'sequence_number',
     ];
 
-    public function parent()
+    protected $casts = [
+        'order' => 'integer',
+    ];
+
+    public function parent(): BelongsTo
     {
         return $this->belongsTo(Page::class, 'parent_id');
     }
 
-    public function children()
+    public function children(): HasMany
     {
-        return $this->hasMany(Page::class, 'parent_id')
-            ->orderBy('sequence_number');
+        return $this->hasMany(Page::class, 'parent_id')->orderBy('order');
     }
 
-    public function details()
+    public function owner(): BelongsTo
     {
-        return $this->hasMany(PageDetail::class);
-    }
-
-    public function detail()
-    {
-        return $this->hasOne(PageDetail::class);
-    }
-
-    public function registerMediaConversions(?Media $media = null): void
-    {
-        $this->addMediaCollection('banner')->singleFile();
-    }
-
-    public function header(): MorphToMany
-    {
-        return $this->morphToMany(ContentHeader::class, 'contentable', 'contentables', 'contentable_id', 'content_header_id');
+        return $this->belongsTo(User::class, 'owner_id');
     }
 }

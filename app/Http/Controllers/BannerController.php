@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Http\Requests\BannerRequest;
-use App\Http\Resources\BannerResource;
+use App\Http\Requests\Banner\BannerRequest;
+use App\Http\Resources\Banner\BannerResource;
 use App\Models\Banner;
-use App\Services\BannerService;
+use App\Services\Banner\BannerService;
 
 class BannerController extends Controller
 {

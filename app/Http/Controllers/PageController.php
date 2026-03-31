@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Http\Requests\PageRequest;
-use App\Http\Resources\PageResource;
+use App\Http\Requests\Page\PageRequest;
+use App\Http\Resources\Page\PageResource;
 use App\Models\Page;
-use App\Services\PageService;
+use App\Services\Page\PageService;
 
 class PageController extends Controller
 {

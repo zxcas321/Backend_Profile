@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Banner;
 
 use App\Models\Banner;
 use Illuminate\Http\Request;

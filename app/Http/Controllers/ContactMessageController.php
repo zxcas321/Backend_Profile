@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Http\Requests\ContactMessageRequest;
-use App\Http\Resources\ContactMessageResource;
+use App\Http\Requests\ContactMessage\ContactMessageRequest;
+use App\Http\Resources\ContactMessage\ContactMessageResource;
 use App\Models\ContactMessage;
-use App\Services\ContactMessageService;
+use App\Services\ContactMessage\ContactMessageService;
 
 class ContactMessageController extends Controller
 {
