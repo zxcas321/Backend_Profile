@@ -1,0 +1,889 @@
+openapi: 3.0.3
+info:
+  title: BTS Company Profile API
+  description: API untuk mendapatkan data menu, about, management, certification, dan lainnya
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: dhenistian.dickie@balitower.com
+
+servers:
+  - url: https://api.company.com
+    description: Production server
+  - url: https://staging-api.company.com
+    description: Staging server
+
+paths:
+  /api/realeases/menu:
+    get:
+      summary: Mendapatkan data menu
+      description: Mengambil seluruh data menu berdasarkan bahasa
+      tags:
+        - Menu
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+          description: Kode bahasa (id, en, dll)
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MenuResponse'
+              example:
+                status: true
+                message: "Data menu berhasil diambil"
+                data:
+                  - id: "menu-1"
+                    lang: "id"
+                    title: "Tentang Kami"
+                    description: "Menu tentang perusahaan"
+                    banner_url: "https://example.com/banner1.jpg"
+                    children:
+                      - id: "menu-1-1"
+                        lang: "id"
+                        title: "Profil Perusahaan"
+                        description: "Submenu profil perusahaan"
+                        banner_url: "https://example.com/banner2.jpg"
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /api/realeases/about/company-profile:
+    get:
+      summary: Mendapatkan data company profile
+      description: Mengambil data tentang perusahaan (company profile)
+      tags:
+        - About
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AboutResponse'
+              example:
+                status: true
+                message: "Data company profile berhasil diambil"
+                data:
+                  - id: "about-1"
+                    lang: "id"
+                    title: "Sejarah Perusahaan"
+                    subtitle: "Perjalanan Kami"
+                    icon: "history"
+                    content: "Perusahaan didirikan pada tahun 2000..."
+                    children:
+                      - id: "about-1-1"
+                        lang: "id"
+                        title: "Visi & Misi"
+                        subtitle: "Visi dan Misi Perusahaan"
+                        icon: "target"
+                        content: "Visi kami menjadi perusahaan terdepan..."
+
+  /api/realeases/about/management:
+    get:
+      summary: Mendapatkan data management
+      description: Mengambil data struktur manajemen perusahaan
+      tags:
+        - About
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManagementResponse'
+              example:
+                status: true
+                message: "Data management berhasil diambil"
+                data:
+                  - id: "mgmt-1"
+                    lang: "id"
+                    type: "director"
+                    name: "John Doe"
+                    position: "Direktur Utama"
+                    photo_url: "https://example.com/photo1.jpg"
+                    start_date: "2020"
+                    end_date: "2025"
+                    description: "Memimpin perusahaan sejak 2020"
+                    sequence_number: 1
+
+  /api/realeases/about/certification:
+    get:
+      summary: Mendapatkan data sertifikasi
+      description: Mengambil data sertifikasi dan akreditasi perusahaan
+      tags:
+        - About
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CertificationResponse'
+              example:
+                status: true
+                message: "Data sertifikasi berhasil diambil"
+                data:
+                  - id: "cert-1"
+                    lang: "id"
+                    title: "Sertifikasi ISO"
+                    description: "Sertifikasi sistem manajemen mutu"
+                    items:
+                      - id: "cert-item-1"
+                        certification_id: "cert-1"
+                        lang: "id"
+                        title: "ISO 9001:2015"
+                        subtitle: "Quality Management System"
+                        description: "Sertifikasi sistem manajemen mutu"
+                        certification_number: "ISO-001"
+                        registration_date: "2023-01-15"
+                        file_url: "https://example.com/iso-cert.pdf"
+
+  /api/realeases/about/support-profession:
+    get:
+      summary: Mendapatkan data profesi penunjang
+      description: Mengambil data profesi penunjang di perusahaan
+      tags:
+        - About
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportProfessionResponse'
+
+  /api/realeases/service:
+    get:
+      summary: Mendapatkan data layanan
+      description: Mengambil data layanan yang ditawarkan perusahaan
+      tags:
+        - Service
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            example: "main"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceResponse'
+
+  /api/realeases/investor-category:
+    get:
+      summary: Mendapatkan kategori investor
+      description: Mengambil data kategori untuk informasi investor
+      tags:
+        - Investor
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvestorCategoryResponse'
+
+  /api/realeases/investor:
+    get:
+      summary: Mendapatkan data investor
+      description: Mengambil data informasi untuk investor
+      tags:
+        - Investor
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvestorResponse'
+
+  /api/realeases/company-governance:
+    get:
+      summary: Mendapatkan data tata kelola perusahaan
+      description: Mengambil data tata kelola perusahaan (corporate governance)
+      tags:
+        - Governance
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyGovernanceResponse'
+
+  /api/realeases/post-category:
+    get:
+      summary: Mendapatkan kategori post
+      description: Mengambil data kategori untuk postingan/artikel
+      tags:
+        - Post
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostCategoryResponse'
+
+  /api/realeases/post:
+    get:
+      summary: Mendapatkan daftar post
+      description: Mengambil daftar postingan/artikel dengan pagination
+      tags:
+        - Post
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+        - name: category_id
+          in: query
+          required: false
+          schema:
+            type: string
+            example: "news"
+        - name: page
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            example: 1
+        - name: rows
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            example: 10
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostResponse'
+
+  /api/realeases/post/{slug}:
+    get:
+      summary: Mendapatkan detail post
+      description: Mengambil detail lengkap sebuah postingan/artikel berdasarkan slug
+      tags:
+        - Post
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "judul-artikel-2024"
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostDetailResponse'
+        '404':
+          description: Post not found
+
+  /api/realeases/k3:
+    get:
+      summary: Mendapatkan data K3
+      description: Mengambil data Keselamatan dan Kesehatan Kerja (K3)
+      tags:
+        - K3
+      parameters:
+        - name: lang
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "id"
+        - name: id
+          in: query
+          required: false
+          schema:
+            type: string
+            example: "k3-1"
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/K3Response'
+
+components:
+  schemas:
+    ApiResponse:
+      type: object
+      properties:
+        status:
+          type: boolean
+          description: Status response
+          example: true
+        message:
+          type: string
+          description: Pesan response
+          example: "Success"
+        data:
+          type: object
+          description: Data response
+      required:
+        - status
+        - message
+        - data
+
+    Menu:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "menu-1"
+        lang:
+          type: string
+          example: "id"
+        title:
+          type: string
+          example: "Tentang Kami"
+        description:
+          type: string
+          example: "Menu tentang perusahaan"
+        banner_url:
+          type: string
+          format: uri
+          example: "https://example.com/banner1.jpg"
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/Menu'
+
+    About:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "about-1"
+        lang:
+          type: string
+          example: "id"
+        title:
+          type: string
+          example: "Sejarah Perusahaan"
+        subtitle:
+          type: string
+          example: "Perjalanan Kami"
+        icon:
+          type: string
+          example: "history"
+        content:
+          type: string
+          example: "Perusahaan didirikan pada tahun 2000..."
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/About'
+
+    Management:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "mgmt-1"
+        lang:
+          type: string
+          example: "id"
+        type:
+          type: string
+          example: "director"
+        name:
+          type: string
+          example: "John Doe"
+        position:
+          type: string
+          example: "Direktur Utama"
+        photo_url:
+          type: string
+          format: uri
+          example: "https://example.com/photo1.jpg"
+        start_date:
+          type: string
+          format: year
+          example: "2020"
+        end_date:
+          type: string
+          format: year
+          example: "2025"
+        description:
+          type: string
+          example: "Memimpin perusahaan sejak 2020"
+        sequence_number:
+          type: integer
+          example: 1
+
+    CertificationItem:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "cert-item-1"
+        certification_id:
+          type: string
+          example: "cert-1"
+        lang:
+          type: string
+          example: "id"
+        title:
+          type: string
+          example: "ISO 9001:2015"
+        subtitle:
+          type: string
+          example: "Quality Management System"
+        description:
+          type: string
+          example: "Sertifikasi sistem manajemen mutu"
+        certification_number:
+          type: string
+          example: "ISO-001"
+        registration_date:
+          type: string
+          format: date
+          example: "2023-01-15"
+        file_url:
+          type: string
+          format: uri
+          example: "https://example.com/iso-cert.pdf"
+
+    Certification:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "cert-1"
+        lang:
+          type: string
+          example: "id"
+        title:
+          type: string
+          example: "Sertifikasi ISO"
+        description:
+          type: string
+          example: "Sertifikasi sistem manajemen mutu"
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CertificationItem'
+
+    SupportProfession:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "prof-1"
+        lang:
+          type: string
+          example: "id"
+        title:
+          type: string
+          example: "Teknisi"
+        description:
+          type: string
+          example: "Profesi teknisi pendukung"
+
+    Service:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "service-1"
+        lang:
+          type: string
+          example: "id"
+        category:
+          type: string
+          example: "main"
+        title:
+          type: string
+          example: "Konsultasi Teknik"
+        description:
+          type: string
+          example: "Layanan konsultasi teknik profesional"
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/Service'
+
+    InvestorCategory:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "inv-cat-1"
+        lang:
+          type: string
+          example: "id"
+        title:
+          type: string
+          example: "Laporan Tahunan"
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/InvestorCategory'
+
+    Investor:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "inv-1"
+        investor_category_id:
+          type: string
+          example: "inv-cat-1"
+        lang:
+          type: string
+          example: "id"
+        title:
+          type: string
+          example: "Laporan Tahunan 2023"
+        description:
+          type: string
+          example: "Laporan tahunan perusahaan 2023"
+        cover_url:
+          type: string
+          format: uri
+          example: "https://example.com/cover2023.jpg"
+        file_url:
+          type: string
+          format: uri
+          example: "https://example.com/report2023.pdf"
+        file_type:
+          type: string
+          example: "pdf"
+        published_year:
+          type: string
+          format: year
+          example: "2023"
+
+    CompanyGovernance:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "gov-1"
+        lang:
+          type: string
+          example: "id"
+        title:
+          type: string
+          example: "Struktur Dewan"
+        description:
+          type: string
+          example: "Struktur dewan direksi dan komisaris"
+
+    PostCategory:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "cat-1"
+        lang:
+          type: string
+          example: "id"
+        title:
+          type: string
+          example: "Berita"
+
+    Post:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "post-1"
+        category_id:
+          type: string
+          example: "cat-1"
+        category_name:
+          type: string
+          example: "Berita"
+        banners:
+          type: array
+          items:
+            type: string
+            format: uri
+          example: ["https://example.com/banner1.jpg"]
+        slug:
+          type: string
+          example: "judul-artikel-2024"
+        title:
+          type: string
+          example: "Judul Artikel"
+        published_at:
+          type: string
+          format: timestamp
+          example: "2024-01-15T10:30:00Z"
+
+    PostDetail:
+      allOf:
+        - $ref: '#/components/schemas/Post'
+        - type: object
+          properties:
+            body:
+              type: string
+              example: "Konten lengkap artikel dalam format HTML"
+
+    K3:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "k3-1"
+        lang:
+          type: string
+          example: "id"
+        name:
+          type: string
+          example: "Prosedur Evakuasi"
+        sequence_number:
+          type: integer
+          example: 1
+        published_at:
+          type: string
+          format: timestamp
+          example: "2024-01-15T10:30:00Z"
+
+    # Response Schemas
+    MenuResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Menu'
+
+    AboutResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/About'
+
+    ManagementResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Management'
+
+    CertificationResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Certification'
+
+    SupportProfessionResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/SupportProfession'
+
+    ServiceResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Service'
+
+    InvestorCategoryResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/InvestorCategory'
+
+    InvestorResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Investor'
+
+    CompanyGovernanceResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/CompanyGovernance'
+
+    PostCategoryResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/PostCategory'
+
+    PostResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/Post'
+
+    PostDetailResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/PostDetail'
+
+    K3Response:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: array
+              items:
+                $ref: '#/components/schemas/K3'
+
+tags:
+  - name: Menu
+    description: Operasi terkait menu navigasi
+  - name: About
+    description: Operasi terkait informasi tentang perusahaan
+  # - name: Management
+  #   description: Operasi terkait struktur manajemen
+  # - name: Certification
+  #   description: Operasi terkait sertifikasi dan akreditasi
+  # - name: Support Profession
+  #   description: Operasi terkait profesi pendukung
+  - name: Service
+    description: Operasi terkait layanan perusahaan
+  - name: Investor
+    description: Operasi terkait informasi investor
+  - name: Governance
+    description: Operasi terkait tata kelola perusahaan
+  - name: Post
+    description: Operasi terkait postingan/artikel
+  - name: K3
+    description: Operasi terkait Keselamatan dan Kesehatan Kerja
