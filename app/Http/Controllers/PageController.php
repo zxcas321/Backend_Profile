@@ -2,16 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Page\PageStoreRequest;
-use App\Http\Requests\Page\PageUpdateRequest;
-use App\Http\Resources\PageListResource;
-use App\Http\Resources\PageTreeResource;
-use App\Http\Resources\PageUserResource;
-use App\Models\Page;
-use App\Rules\ExistsEncodeId;
-use App\Services\PageService;
-use App\Services\SqidsService;
 use Illuminate\Http\Request;
+use App\Http\Requests\PageRequest;
+use App\Http\Resources\PageResource;
+use App\Models\Page;
+use App\Services\PageService;
 
 class PageController extends Controller
 {
@@ -19,119 +14,66 @@ class PageController extends Controller
         protected PageService $pageService
     ) {}
 
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    // 🔹 Admin - list all pages
+    public function index(Request $request)
     {
-        $pages = Page::with(['children', 'details'])->get();
+        $pages = $this->pageService->getAll($request->all());
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Success get pages.',
-            'data' => PageListResource::collection($pages)
-        ]);
+        return $this->successResponse(
+            PageResource::collection($pages)
+        );
     }
 
-    public function indexUser()
+    // 🔹 Public - get page by slug
+    public function showBySlug(string $slug)
     {
-        $pages = Page::with(['children', 'details'])
-            ->whereNull('parent_id')
-            ->orderBy('sequence_number')
-            ->get();
+        $page = $this->pageService->findBySlug($slug);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Success get pages.',
-            'data' => PageUserResource::collection($pages)
-        ]);
+        if (!$page) {
+            return $this->errorResponse('Page not found', 404);
+        }
+
+        return $this->successResponse(
+            new PageResource($page)
+        );
     }
 
-    /**
-     * Display listing with tree format resource
-     */
-    public function tree(Request $request)
+    // 🔹 Create page
+    public function store(PageRequest $request)
     {
+        $page = $this->pageService->create($request->validated());
 
-        $excludeId = $request->exclude_id ?? null;
-
-        $pages = Page::with(['children'])
-            ->when($request->exclude_id, function ($query) use ($excludeId) {
-                $query->where('id', '!=', $excludeId);
-            })
-            ->whereNull('parent_id')->get();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Success get pages.',
-            'data' => PageTreeResource::collection($pages)
-        ]);
+        return $this->successResponse(
+            new PageResource($page),
+            'Page created successfully',
+            201
+        );
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    // 🔹 Detail page (admin)
+    public function show(Page $page)
     {
-        //
+        return $this->successResponse(
+            new PageResource($page)
+        );
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(PageStoreRequest $request)
+    // 🔹 Update page
+    public function update(PageRequest $request, Page $page)
     {
-        $this->pageService->store($request->safe());
+        $page = $this->pageService->update($page, $request->validated());
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Page created successfully'
-        ], 201);
+        return $this->successResponse(
+            new PageResource($page),
+            'Page updated successfully'
+        );
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Page $header)
+    // 🔹 Delete page
+    public function destroy(Page $page)
     {
-        return response()->json([
-            'success' => true,
-            'message' => 'Success get page.',
-            'data' => new PageListResource($header->load(['children', 'details']))
-        ]);
-    }
+        $this->pageService->delete($page);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(PageUpdateRequest $request, Page $header)
-    {
-        $this->pageService->update($request->safe(), $header);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Page updated successfully'
-        ]);
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Page $header)
-    {
-        $this->pageService->destroy($header);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Page deleted successfully'
-        ]);
+        return $this->successResponse(null, 'Page deleted successfully');
     }
 }
